@@ -1,0 +1,155 @@
+# Commons entry 001. Based on Ayşegül Güzel's public case study (2025) and Lighthouse Reports' investigation.
+# This is an outside-in assessment of a public system: no access to the agency's internal documents.
+
+card_version: "0.1"
+title: "Fraud risk scoring for Sweden's temporary parental benefit (VAB)"
+status: published
+publish_consent: true          # public system, public sources
+last_updated: "2026-12-12"
+
+system:
+  name: "Fraud risk model for the temporary parental benefit (VAB)"
+  operator: "Försäkringskassan (Swedish Social Insurance Agency)"
+  vendor: "Not disclosed"
+  country: "Sweden"
+  sector: "Welfare"
+  technology: "machine learning"
+  eu_ai_act_classification: "high-risk (access to essential public services and benefits, Annex III)"
+
+cida:
+  context: "The benefit pays parents who stay home to care for a sick child. The agency estimates about SEK 1.3 billion a year is paid wrongly, over half attributed to deliberate fraud, and uses the model to prioritise checks. Sweden has a strong welfare system and high public trust, which the deployment has strained."
+  inputs: "Demographic data, application patterns and financial details, drawn from benefit applications, preschool attendance records and employers. The exact variables are not disclosed."
+  decision: "Each applicant gets a fraud risk score from 0 to 100. High scores are flagged for investigation. Reviewers often defer to the score."
+  action: "Flagged cases go to investigators, who may contact preschools and employers and check social media. Applicants are not told their score or what drove it, and payments can be delayed."
+
+assessment_team:
+  - role: "AI auditor"
+    perspective: "Outside-in risk assessment using the CIDA lens"
+
+stakeholders:
+  direct_users: ["Investigators and case workers at the agency"]
+  directly_affected: ["Parents with sick children, especially single mothers and people with a migration background"]
+  indirectly_affected: ["Children", "Employers and preschools contacted during investigations", "Society as a whole"]
+  institutional: ["Försäkringskassan", "Policymakers", "Amnesty International and academic critics"]
+
+stories:
+  - who: "A parent applying for the benefit"
+    story: "Payments are delayed and an investigation starts, with calls to the preschool and employer, without the parent knowing why they were selected."
+    what_could_go_well: "A system that helps the agency find real errors faster, with clear reasons and a fair chance to respond."
+
+risks:
+  - id: H-01
+    harm: "Parents shown as fraudulent when they are not (distortion of reality)"
+    affected: ["Applicants"]
+    cause: "bias"
+    life_cycle_stage: "data"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Independent fairness testing; human review that can disagree with the score"
+    deadline: ""
+    residual_risk: ""
+    test: "Compare flag rates and error rates across groups using outcome data"
+    test_result: "Lighthouse Reports found women, people with a migration background, low earners and people without a university degree flagged at higher rates."
+  - id: H-02
+    harm: "Discrimination in access to benefits, causing loss of opportunity"
+    affected: ["Applicants"]
+    cause: "bias"
+    life_cycle_stage: "algorithm"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Remove or justify variables that act as proxies for protected characteristics"
+    deadline: ""
+    residual_risk: ""
+    test: "Proxy analysis of input variables"
+    test_result: ""
+  - id: H-03
+    harm: "Interference with private life through social media checks"
+    affected: ["Applicants"]
+    cause: "security and privacy"
+    life_cycle_stage: "performance"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Clear limits on investigation methods"
+    deadline: ""
+    residual_risk: ""
+    test: ""
+    test_result: ""
+  - id: H-04
+    harm: "Loss of effective remedy: decisions cannot be explained or contested"
+    affected: ["Applicants"]
+    cause: "transparency"
+    life_cycle_stage: "design"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Tell applicants they were selected by a model and give reasons they can contest"
+    deadline: ""
+    residual_risk: ""
+    test: ""
+    test_result: ""
+  - id: H-05
+    harm: "Staff over-rely on the score, and their own judgement erodes (automation bias)"
+    affected: ["Investigators and case workers"]
+    cause: "human-computer interaction"
+    life_cycle_stage: "performance"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Oversight design and training; track how often reviewers disagree with the score"
+    deadline: ""
+    residual_risk: ""
+    test: ""
+    test_result: ""
+  - id: H-06
+    harm: "Stereotypes reinforced and public trust and dignity eroded"
+    affected: ["Society"]
+    cause: "bias"
+    life_cycle_stage: "performance"
+    likelihood: 0
+    magnitude: 0
+    owner: ""
+    mitigation: "Transparency about the system and independent audits"
+    deadline: ""
+    residual_risk: ""
+    test: ""
+    test_result: ""
+
+controls_checked:
+  - id: "ELC-14"
+    design: "missing"
+    implementation: "not tested"
+    effectiveness: "not tested"
+    notes: "Applicants are not told about the score or its drivers."
+  - id: "VAL-02"
+    design: "partly"
+    implementation: "not tested"
+    effectiveness: "missing"
+    notes: "External testing found disparities across groups."
+  - id: "VAL-03"
+    design: "partly"
+    implementation: "not tested"
+    effectiveness: "missing"
+    notes: "Human review exists, but reviewers often defer to the score."
+
+verdict:
+  decision: "not yet"
+  safeguards:
+    - "Independent audit and third-party conformity assessment"
+    - "Transparency to applicants, with reasons they can contest"
+    - "Safeguards against discrimination, including fairness testing and proxy removal"
+    - "Logging, documentation and meaningful human oversight, as the EU AI Act requires for high-risk systems"
+  residual_risk_accepted_by: ""
+
+monitoring:
+  next_review: ""
+  re_test_after: ["model changes", "new data", "every year at least"]
+
+sources:
+  - "https://aysegulguzel.substack.com/p/algorithmic-risk-assessment-in-welfare"
+  - "https://www.lighthousereports.com/investigation/swedens-suspicion-machine/"
+
+# Likelihood and magnitude were not scored in the original case study. Scoring them together
+# is a good exercise for a Destur Circle.
