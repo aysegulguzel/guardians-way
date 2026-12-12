@@ -32,7 +32,9 @@ This repository is the seed of that idea. It is early, honest work in progress.
 
 ## Where this is going
 
-The first year focuses on the AI audit itself. Data, model testing, vendor and cyber security modules follow. See [`ROADMAP.md`](ROADMAP.md).
+The first year focuses on the AI audit itself. Data, model testing, vendor and cyber security modules follow. See [`ROADMAP.md`](ROADMAP.md), which also lists ideas we are exploring: a story wall for potential risks, and pairing organizations with the people their algorithms touch.
+
+The long-term hope is a shift from risk assessment to impact assessment, from protecting ourselves to imagining what could go well. See [`VISION.md`](VISION.md).
 
 ## How to take part
 

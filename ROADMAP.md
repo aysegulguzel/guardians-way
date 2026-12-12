@@ -38,3 +38,22 @@ Certification, full cyber security and vendor assessments, testing for many syst
 - Regulatory sandboxes for mission-driven organizations.
 - A route from a self-run check to independent attestation, with partners.
 - Shared ownership of the library, so it does not depend on one person.
+
+## Ideas we are exploring
+
+These are not commitments yet. They are ideas we want to test with the community first. Comments and objections are welcome.
+
+### A story wall for potential risks
+
+A place where anyone can share a short story of how an algorithm could affect them, before harm happens, not only after. Incident databases record what already went wrong; a story wall would collect what people fear could go wrong, and what they hope could go well.
+
+- Stories become inputs for risk assessments in the kit, and for Destur Circles.
+- Each story is linked to a type of system (for example welfare scoring, hiring tools, school early warning systems), so patterns become visible.
+- Open questions: how to protect the people who share (consent, no personal data, the right to withdraw a story), who reviews stories before they are published, and how to keep it safe from abuse. A form, not GitHub, would be the right place to collect them.
+
+### Pairing organizations with the people their algorithms touch
+
+Matchmaking between mission-driven organizations and the companies or public bodies that build or use algorithms. A community group brings lived experience and domain knowledge to a risk assessment; the company or public body brings the system, the data and the duty to respond.
+
+- For example, a disability rights group joining the risk assessment of a hiring tool, or a parents' association joining one for a school system.
+- Open questions: how to keep the community partner independent, how to pay people fairly for their time, how to avoid the pairing being used as reputation washing, and how to make sure the findings are acted on and, with consent, published in the commons.
