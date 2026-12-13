@@ -1,0 +1,85 @@
+# Risk card template, version 0
+# Fill in one card per AI system. Lines starting with # are guidance and can be deleted.
+# To turn a card into a readable report: python tools/risk_card_report.py path/to/card.yaml
+
+card_version: "0.1"
+title: ""                      # e.g. "Fraud risk scoring for parental benefit"
+status: draft                  # draft | reviewed | published
+publish_consent: false         # true only if the organization agreed to share this card in the commons
+last_updated: ""               # YYYY-MM-DD
+
+system:
+  name: ""
+  operator: ""                 # who runs it
+  vendor: ""                   # who built it, if bought
+  country: ""
+  sector: ""
+  technology: ""               # machine learning | generative AI | agent | rules-based | other
+  eu_ai_act_classification: "" # prohibited | high-risk | transparency obligations | minimal | not sure
+
+cida:
+  context: ""                  # why AI, where, which inequalities it meets
+  inputs: ""                   # what data, from where, known limits
+  decision: ""                 # what it outputs, how much autonomy, can a human override
+  action: ""                   # what happens to people because of the output
+
+assessment_team:
+  - role: ""                   # e.g. teacher, parent, data scientist, person affected
+    perspective: ""            # what they brought
+
+stakeholders:
+  direct_users: []
+  directly_affected: []
+  indirectly_affected: []
+  institutional: []
+  society: []                  # e.g. public trust, democratic debate, communities as a whole
+  environment: []              # e.g. energy, water, hardware
+
+stories:
+  - who: ""                    # whose story, described without naming private people
+    story: ""                  # what happened or could happen
+    what_could_go_well: ""
+
+# Every score below starts as an ASSUMPTION from the group's brainstorm.
+# Testing checks whether the assumption was right, and the risk is scored again on the evidence.
+risks:
+  - id: H-01
+    taxonomy_id: ""           # optional: the matching risk in kit/risk-taxonomy.csv, e.g. R-203
+    harm: ""
+    affected: []
+    cause: ""                  # bias | effectiveness | transparency | security and privacy | human-computer interaction
+    life_cycle_stage: ""       # design | data | algorithm | performance
+    likelihood: 0              # 1 rare, 2 occasional, 3 frequent  (assumed, before testing)
+    magnitude: 0               # 1 minor, 2 significant, 3 severe or irreversible  (assumed)
+    assumption: ""             # why the group thinks this harm could happen, and why these scores
+    owner: ""
+    mitigation: ""
+    deadline: ""
+    residual_risk: ""
+    hypothesis: ""             # a statement a test can confirm or not, e.g. "false fraud flags are more frequent for single mothers"
+    metric: ""                 # what will be measured (see methods/from-harm-to-metric.md)
+    why_this_metric: ""        # how the harm and its cause led to this metric
+    metrics_rejected: ""       # other metrics considered, and why not
+    test: ""                   # how it will be tested (see kit/testing-and-metrics.csv and kit/story-to-test.md)
+    test_result: ""
+    evidence: ""               # confirmed | not confirmed | inconclusive
+    likelihood_after: 0        # scored again on the evidence
+    magnitude_after: 0
+
+controls_checked:
+  - id: ""                     # from kit/ai-audit-controls-checklist.csv (e.g. VAL-03) or kit/controls-library.csv (e.g. CTL-12)
+    design: ""                 # effective | partly | missing
+    implementation: ""         # effective | partly | missing | not tested
+    effectiveness: ""          # effective | partly | missing | not tested
+    notes: ""
+
+verdict:
+  decision: ""                 # ready to use | use with safeguards | not yet
+  safeguards: []
+  residual_risk_accepted_by: ""
+
+monitoring:
+  next_review: ""
+  re_test_after: []            # e.g. vendor update, new data, every 3 months
+
+sources: []                    # links anyone can open without logging in
