@@ -6,9 +6,9 @@ This library is that map. It has three linked tables:
 
 | Table | What it holds | Size (version 0) |
 |---|---|---|
-| [`risk-taxonomy.csv`](risk-taxonomy.csv) | AI risks from both AI ethics and AI safety and security, in plain words, each with a question to ask people | 40 risks in 7 domains |
+| [`risk-taxonomy.csv`](risk-taxonomy.csv) | AI risks from both AI ethics and AI safety and security, in plain words, each with a question to ask people | 42 risks in 7 domains |
 | [`controls-library.csv`](controls-library.csv) | What an organization can do to reduce each risk, and what good looks like | 39 controls in 4 categories |
-| [`testing-and-metrics.csv`](testing-and-metrics.csv) | How to test whether a risk is real and a control works, with a metric, open tools and the evidence to keep | 33 tests |
+| [`testing-and-metrics.csv`](testing-and-metrics.csv) | How to test whether a risk is real and a control works, with a metric, open tools and the evidence to keep | 35 tests |
 
 A fourth table, [`metrics-catalog.csv`](metrics-catalog.csv), lists 40 ready-made metrics from open libraries such as DeepEval, RAGAS and Fairlearn, says what each one can and cannot show, and links each to the tests above.
 
@@ -17,7 +17,7 @@ They are linked by IDs: each risk (`R-...`) lists its controls (`CTL-...`) and t
 ## The chain an auditor follows
 
 ```
-risk story  →  risk (R)  →  control (C)  →  test (T)  →  metric  →  evidence  →  verdict
+risk story  →  risk (R), an assumption  →  control (C)  →  test (T), a hypothesis  →  metric  →  evidence  →  risk scored again  →  verdict
 ```
 
 An audit needs each link. A risk with no control is accepted without anyone deciding to accept it. A control with no test is a promise. A test with no saved evidence cannot be checked by anyone else.
@@ -69,9 +69,17 @@ Other sources used while building it, and useful for going deeper:
 - [The AI Model Risk Catalog](https://arxiv.org/pdf/2508.16672): what developers miss about real-world harms.
 - Incident databases: the [AI Incident Database](https://incidentdatabase.ai/), the [AIAAIC Repository](https://www.aiaaic.org/) and the [OWASP agentic AI security incidents tracker](https://owasp-agentic-ai-security-incidents.lovable.app/).
 
-## What is left out, on purpose
+## Risks beyond one system
 
-Two MIT subdomains are not in version 0: competitive dynamics between AI developers (6.4) and AI welfare and rights (7.5). They matter, but a small organization cannot assess or control them when it checks one system. Risks such as dangerous capabilities (R-708) are kept, because an organization can still ask its vendor how the model was tested.
+Every one of the 24 MIT subdomains has at least one risk in the taxonomy. A few of them sit mostly outside what one organization controls when it checks one system: the race between AI developers to ship first (R-606), dangerous capabilities in the underlying model (R-708) and open questions about AI welfare and moral status (R-709).
+
+They are included anyway, because an organization still has choices about them:
+
+- **Race to deploy (R-606).** It can ask vendors how they test before release, refuse tools that change without notice, and ask itself whether it is adopting AI for its mission or because everyone else is.
+- **Dangerous capabilities (R-708).** It can ask how the model was evaluated and choose providers that publish those evaluations.
+- **AI welfare and moral status (R-709).** It can decide how it talks about AI tools, avoid presenting them as having feelings, and listen to what the people using them believe. The questions are open; being honest about that is part of the answer.
+
+For these risks, the plan from `library_check.py` points mostly to governance controls and vendor questions rather than technical tests.
 
 ## Please read with care
 

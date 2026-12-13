@@ -11,10 +11,14 @@ The tests themselves are listed in [`kit/testing-and-metrics.csv`](../kit/testin
 | **Benchmarks** | Standard public test sets, such as stereotype or safety benchmarks | How a model compares with others on a known task | How your system behaves with your users, data and context |
 | **Red teaming** | People, tools or both actively trying to make the system fail | That a failure is possible, and how | That failures are rare. Finding nothing does not mean nothing is there |
 | **Evaluation against criteria** | Your own test set, built from your risks and stories, with thresholds agreed in advance | Whether this system meets the bar you set, for this use | Anything outside the cases you tested |
+| **User tests** | Real or representative users do realistic tasks with the system while you observe and measure | How people actually understand, use and rely on the system | How it behaves at scale or over time |
+| **Field tests** | A small, supervised pilot in the real setting, with stop rules agreed in advance | Whether the assumptions hold with real people, data and pressures | Rare harms the pilot is too small or short to show |
 
-An audit usually needs all three: benchmarks when choosing a model, red teaming to find what could go wrong, and evaluation against criteria to decide whether the system is ready.
+An audit usually needs several of these: benchmarks when choosing a model, red teaming to find what could go wrong, evaluation against criteria to decide whether the system is ready, and user and field tests to see what happens when people meet it. The last two are where much of the field still needs to grow.
 
 ## Eight rules for audit-grade tests
+
+**Rule zero: a test checks an assumption.** By the time you test, the risk assessment has produced assumptions: which harms could happen, to whom, why, how likely and how bad. A test exists to confirm or reject one of them. Picking a metric and running a script without that link is evaluation theatre. Write the assumption and the hypothesis in the risk card first, and choose the metric from the harm and its cause (see [`from-harm-to-metric.md`](from-harm-to-metric.md)). After testing, score the risk again on the evidence.
 
 1. **Start from the risk.** Every test traces to a risk in the [taxonomy](../kit/risk-taxonomy.csv) and, where possible, to a story. A metric that measures nothing anyone cares about is noise. ([Measuring what matters](https://oxrml.com/measuring-what-matters/) shows how often benchmarks miss what they claim to measure.)
 2. **Set the threshold before you test.** Agree what counts as a pass with the system owner and the people affected, and write it down. Moving the bar after seeing the results is the most common way tests stop meaning anything.

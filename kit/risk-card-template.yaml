@@ -32,12 +32,16 @@ stakeholders:
   directly_affected: []
   indirectly_affected: []
   institutional: []
+  society: []                  # e.g. public trust, democratic debate, communities as a whole
+  environment: []              # e.g. energy, water, hardware
 
 stories:
   - who: ""                    # whose story, described without naming private people
     story: ""                  # what happened or could happen
     what_could_go_well: ""
 
+# Every score below starts as an ASSUMPTION from the group's brainstorm.
+# Testing checks whether the assumption was right, and the risk is scored again on the evidence.
 risks:
   - id: H-01
     taxonomy_id: ""           # optional: the matching risk in kit/risk-taxonomy.csv, e.g. R-203
@@ -45,14 +49,22 @@ risks:
     affected: []
     cause: ""                  # bias | effectiveness | transparency | security and privacy | human-computer interaction
     life_cycle_stage: ""       # design | data | algorithm | performance
-    likelihood: 0              # 1 rare, 2 occasional, 3 frequent
-    magnitude: 0               # 1 minor, 2 significant, 3 severe or irreversible
+    likelihood: 0              # 1 rare, 2 occasional, 3 frequent  (assumed, before testing)
+    magnitude: 0               # 1 minor, 2 significant, 3 severe or irreversible  (assumed)
+    assumption: ""             # why the group thinks this harm could happen, and why these scores
     owner: ""
     mitigation: ""
     deadline: ""
     residual_risk: ""
-    test: ""                   # how this risk will be tested (see kit/story-to-test.md)
+    hypothesis: ""             # a statement a test can confirm or not, e.g. "false fraud flags are more frequent for single mothers"
+    metric: ""                 # what will be measured (see methods/from-harm-to-metric.md)
+    why_this_metric: ""        # how the harm and its cause led to this metric
+    metrics_rejected: ""       # other metrics considered, and why not
+    test: ""                   # how it will be tested (see kit/testing-and-metrics.csv and kit/story-to-test.md)
     test_result: ""
+    evidence: ""               # confirmed | not confirmed | inconclusive
+    likelihood_after: 0        # scored again on the evidence
+    magnitude_after: 0
 
 controls_checked:
   - id: ""                     # from kit/ai-audit-controls-checklist.csv (e.g. VAL-03) or kit/controls-library.csv (e.g. CTL-12)

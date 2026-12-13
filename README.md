@@ -24,11 +24,11 @@ This repository is the seed of that idea. It is early, honest work in progress.
 - [`kit/ai-audit-controls-checklist.csv`](kit/ai-audit-controls-checklist.csv): version 0 of the audit checklist, with plain-language questions and the evidence to ask for, mapped to the EU AI Act and ISO/IEC 42001.
 - [`kit/risk-card-template.yaml`](kit/risk-card-template.yaml): the open format for sharing a result in the commons.
 - [`kit/story-to-test.md`](kit/story-to-test.md): how a risk story becomes a test you can run on a chatbot or AI agent.
-- [`kit/risk-control-test-library.md`](kit/risk-control-test-library.md): a linked library of 40 AI risks, 39 controls, 33 tests and a catalogue of 40 ready-made metrics, covering AI ethics, safety and security, so that stories are checked against the whole map of known risks.
+- [`kit/risk-control-test-library.md`](kit/risk-control-test-library.md): a linked library of 42 AI risks, 39 controls, 35 tests and a catalogue of 40 ready-made metrics, covering AI ethics, safety and security, so that stories are checked against the whole map of known risks.
 - [`commons/investigations.csv`](commons/investigations.csv): 39 public investigations of real systems, and the methods that uncovered each harm.
 - [`commons/cases/`](commons/cases/): the first full entries, starting with Sweden's welfare fraud algorithm.
 - [`community/`](community/): the formats for the workshops and the Destur Circles.
-- [`methods/`](methods/): where these methods come from, audit and assurance in plain words, how to make tests an audit can rely on, and a glossary.
+- [`methods/`](methods/): where these methods come from, how a metric follows from the harm, how the kit meets other frameworks, how to make tests an audit can rely on, and a glossary.
 - [`tools/`](tools/): small scripts that turn a risk card into a readable report and turn chosen risks into an audit plan.
 
 ## Where this is going

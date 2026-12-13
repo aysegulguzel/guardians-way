@@ -9,4 +9,4 @@ Linked articles, reports and datasets belong to their authors and keep their own
 
 The toolkit is guided by the CIDA (Context, Input, Decision, Action) narrative developed by BABL AI, and its harm and cause guides are adapted from Microsoft's harms modelling, the Future of Privacy Forum and the NIST AI Risk Management Framework, as credited in the toolkit itself.
 
-**Attribution:** Ayşegül Güzel, The Guardians' Way, [https://github.com/aysegulguzel/guardians-way](https://github.com/aysegulguzel/guardians-way)
+**Attribution:** Ayşegül Güzel, The Guardians' Way, https://github.com/[your-account]/guardians-way

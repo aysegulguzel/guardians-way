@@ -22,6 +22,7 @@ A short, curated list. Every link opens without a login.
 ## Writing
 
 - [Risk stories before risk registers](https://aysegulguzel.substack.com/p/risk-stories-before-risk-registers)
+- [Most AI evaluation is checking whether our assumptions were correct](https://lnkd.in/p/eksQ7ige): a reflection on NIST's TEVV-Athlon draft and evidence-based evaluation (LinkedIn).
 - [The Clearing, issue 1: More than one future](https://aysegulguzel.substack.com/p/the-clearing-issue-1-more-than-one): a quarterly report on alternative AI.
 
 ## Two decades of community building

@@ -3,6 +3,8 @@
 Where the kit's methods come from, and how to choose between them.
 
 - [`audit-vs-assurance.md`](audit-vs-assurance.md): assessment, audit and assurance in plain words.
+- [`from-harm-to-metric.md`](from-harm-to-metric.md): why a metric must follow from the harm and its cause, with COMPAS as a worked example and a guide to fairness metrics.
+- [`the-kit-and-other-frameworks.md`](the-kit-and-other-frameworks.md): where each step of the kit meets the NIST AI RMF and TEVV-Athlon, ISO/IEC 42001 and 42005, the EU AI Act, HUDERIA, the Ada Lovelace Institute's impact assessment and CIDA.
 - [`testing-for-audit.md`](testing-for-audit.md): how to make model testing, red teaming and benchmarks count as audit evidence, with open tools.
 - [`glossary.md`](glossary.md): the words auditors use, explained for everyone else.
 

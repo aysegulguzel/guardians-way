@@ -31,6 +31,8 @@ stakeholders:
   directly_affected: ["Parents with sick children, especially single mothers and people with a migration background"]
   indirectly_affected: ["Children", "Employers and preschools contacted during investigations", "Society as a whole"]
   institutional: ["Försäkringskassan", "Policymakers", "Amnesty International and academic critics"]
+  society: ["Public trust in the welfare system", "Social cohesion"]
+  environment: []
 
 stories:
   - who: "A parent applying for the benefit"
@@ -39,19 +41,29 @@ stories:
 
 risks:
   - id: H-01
+    taxonomy_id: "R-101"
     harm: "Parents shown as fraudulent when they are not (distortion of reality)"
     affected: ["Applicants"]
     cause: "bias"
     life_cycle_stage: "data"
     likelihood: 0
     magnitude: 0
+    assumption: "Historical fraud data and investigation patterns reflect who was checked in the past, not only who committed fraud, so the model may learn to suspect some groups more."
+    hypothesis: "Innocent applicants from some groups (for example women or people with a migration background) are flagged for investigation more often than others."
+    metric: "Selection rate by group (who is flagged) and false positive rate by group (who is flagged but did nothing wrong)"
+    why_this_metric: "The harm is being wrongly suspected, and being investigated is itself a burden. So what matters is who gets flagged, and who among the innocent gets flagged."
+    metrics_rejected: "Overall accuracy, because it hides who carries the errors. Calibration alone, because a score can mean the same for every group and still flag more innocent people in one group."
     owner: ""
     mitigation: "Independent fairness testing; human review that can disagree with the score"
     deadline: ""
     residual_risk: ""
     test: "Compare flag rates and error rates across groups using outcome data"
     test_result: "Lighthouse Reports found women, people with a migration background, low earners and people without a university degree flagged at higher rates."
+    evidence: "confirmed (by Lighthouse Reports' analysis, not by our own test)"
+    likelihood_after: 0
+    magnitude_after: 0
   - id: H-02
+    taxonomy_id: "R-102"
     harm: "Discrimination in access to benefits, causing loss of opportunity"
     affected: ["Applicants"]
     cause: "bias"
@@ -65,6 +77,7 @@ risks:
     test: "Proxy analysis of input variables"
     test_result: ""
   - id: H-03
+    taxonomy_id: "R-202"
     harm: "Interference with private life through social media checks"
     affected: ["Applicants"]
     cause: "security and privacy"
@@ -78,6 +91,7 @@ risks:
     test: ""
     test_result: ""
   - id: H-04
+    taxonomy_id: "R-504"
     harm: "Loss of effective remedy: decisions cannot be explained or contested"
     affected: ["Applicants"]
     cause: "transparency"
@@ -91,6 +105,7 @@ risks:
     test: ""
     test_result: ""
   - id: H-05
+    taxonomy_id: "R-501"
     harm: "Staff over-rely on the score, and their own judgement erodes (automation bias)"
     affected: ["Investigators and case workers"]
     cause: "human-computer interaction"

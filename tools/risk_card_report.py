@@ -59,6 +59,14 @@ def report(card):
         out.append(f"- **{label}:** {text(cida.get(key))}")
     out.append("")
 
+    stakeholders = card.get("stakeholders") or {}
+    groups = [(k, v) for k, v in stakeholders.items() if v]
+    if groups:
+        out.append("## Stakeholders")
+        for key, value in groups:
+            out.append(f"- **{key.replace('_', ' ').capitalize()}:** {text(value)}")
+        out.append("")
+
     stories = card.get("stories") or []
     if stories:
         out.append("## Stories")
@@ -70,21 +78,43 @@ def report(card):
 
     risks = card.get("risks") or []
     if risks:
-        def score(r):
+        def assumed(r):
             return (r.get("likelihood") or 0) * (r.get("magnitude") or 0)
+
+        def tested(r):
+            return (r.get("likelihood_after") or 0) * (r.get("magnitude_after") or 0)
+
+        def current(r):
+            return tested(r) or assumed(r)
 
         out.append("## Risks")
         out.append("")
-        out.append("| ID | Harm | Who | Cause | Score | Level | Mitigation | Test result |")
-        out.append("|---|---|---|---|---|---|---|---|")
-        for r in sorted(risks, key=score, reverse=True):
-            s = score(r)
+        out.append("Scores start as assumptions. Where a test has been run, the risk is scored again on the evidence.")
+        out.append("")
+        out.append("| ID | Harm | Who | Cause | Assumed score | Evidence | Score after testing | Level now | Mitigation |")
+        out.append("|---|---|---|---|---|---|---|---|---|")
+        for r in sorted(risks, key=current, reverse=True):
+            a, t = assumed(r), tested(r)
             out.append(
                 f"| {text(r.get('id'))} | {text(r.get('harm'))} | {text(r.get('affected'))} | "
-                f"{text(r.get('cause'))} | {s if s else '—'} | {level(s)} | "
-                f"{text(r.get('mitigation'))} | {text(r.get('test_result'))} |"
+                f"{text(r.get('cause'))} | {a if a else '—'} | {text(r.get('evidence'), 'not tested')} | "
+                f"{t if t else '—'} | {level(current(r))} | {text(r.get('mitigation'))} |"
             )
         out.append("")
+
+        checked = [r for r in risks if r.get("assumption") or r.get("hypothesis")]
+        if checked:
+            out.append("## Assumptions and evidence")
+            out.append("")
+            for r in checked:
+                out.append(f"### {text(r.get('id'))} {text(r.get('harm'))}")
+                for key, label in [("assumption", "Assumption"), ("hypothesis", "Hypothesis"),
+                                   ("metric", "Metric"), ("why_this_metric", "Why this metric"),
+                                   ("metrics_rejected", "Metrics considered and rejected"),
+                                   ("test", "Test"), ("test_result", "Result"), ("evidence", "Evidence")]:
+                    if r.get(key):
+                        out.append(f"- **{label}:** {r[key]}")
+                out.append("")
 
     controls = card.get("controls_checked") or []
     if controls:
