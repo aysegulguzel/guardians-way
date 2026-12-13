@@ -25,6 +25,11 @@ Every control is checked three ways, as auditors do:
 | [`ai-audit-controls-checklist.csv`](ai-audit-controls-checklist.csv) | Version 0 of the audit checklist: 35 controls, each with a plain-language question and what to look for in design, implementation and effectiveness |
 | [`risk-card-template.yaml`](risk-card-template.yaml) | The format for recording and sharing a result |
 | [`story-to-test.md`](story-to-test.md) | How to turn a risk story into a test for a chatbot or AI agent |
+| [`risk-control-test-library.md`](risk-control-test-library.md) | How the three libraries below fit together, where they come from and how to use them |
+| [`risk-taxonomy.csv`](risk-taxonomy.csv) | 40 AI risks from AI ethics, safety and security, mapped to the MIT AI Risk Repository, OWASP, NIST and the EU AI Act |
+| [`controls-library.csv`](controls-library.csv) | 39 controls that reduce those risks, mapped to ISO/IEC 42001 Annex A and OWASP |
+| [`testing-and-metrics.csv`](testing-and-metrics.csv) | 33 tests, from fairness metrics to prompt injection, retrieval quality, agent tool use and drift monitoring, with open tools and the evidence to keep |
+| [`metrics-catalog.csv`](metrics-catalog.csv) | 40 ready-made metrics from DeepEval, RAGAS, Fairlearn and red teaming tools, with what each can and cannot show in an audit |
 
 ## About the checklist
 

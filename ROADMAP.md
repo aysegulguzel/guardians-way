@@ -5,6 +5,7 @@ This is a living plan. It will change as the people using the kit tell me what t
 ## Now (seed, December 2026)
 
 - Toolkit, controls checklist version 0, risk card format and story-to-test guide.
+- Version 0 of a linked library of AI risks, controls and tests, mapped to the MIT AI Risk Repository, OWASP, NIST, ISO/IEC 42001 and the EU AI Act.
 - A first library of 39 public investigations and the methods behind them.
 - Workshop and Destur Circle formats. The first public Destur Circle runs on 14 January 2027.
 
@@ -26,6 +27,7 @@ Certification, full cyber security and vendor assessments, testing for many syst
 
 - New modules: an AI governance check-up, data foundations and data quality checks, compliance assessments, AI model testing and red teaming, vendor due diligence, cyber security.
 - Testing for more system types, including scoring and decision systems.
+- The risk, control and test library grows from real audits: every risk linked to incidents, worked examples for common systems, and test sets others can reuse.
 - Monitoring that re-runs the same checks on a schedule and flags silent changes.
 - Spanish and Turkish versions of the kit and the workshops.
 - Other people run the workshops: networks and university clinics, with trainers trained.

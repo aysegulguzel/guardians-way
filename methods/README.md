@@ -3,6 +3,7 @@
 Where the kit's methods come from, and how to choose between them.
 
 - [`audit-vs-assurance.md`](audit-vs-assurance.md): assessment, audit and assurance in plain words.
+- [`testing-for-audit.md`](testing-for-audit.md): how to make model testing, red teaming and benchmarks count as audit evidence, with open tools.
 - [`glossary.md`](glossary.md): the words auditors use, explained for everyone else.
 
 ## A short history

@@ -40,6 +40,7 @@ stories:
 
 risks:
   - id: H-01
+    taxonomy_id: ""           # optional: the matching risk in kit/risk-taxonomy.csv, e.g. R-203
     harm: ""
     affected: []
     cause: ""                  # bias | effectiveness | transparency | security and privacy | human-computer interaction
@@ -54,7 +55,7 @@ risks:
     test_result: ""
 
 controls_checked:
-  - id: ""                     # from kit/ai-audit-controls-checklist.csv, e.g. VAL-03
+  - id: ""                     # from kit/ai-audit-controls-checklist.csv (e.g. VAL-03) or kit/controls-library.csv (e.g. CTL-12)
     design: ""                 # effective | partly | missing
     implementation: ""         # effective | partly | missing | not tested
     effectiveness: ""          # effective | partly | missing | not tested
