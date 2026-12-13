@@ -15,7 +15,7 @@ Every workshop is recorded and published, so anyone can learn at their own pace.
 
 ## Upcoming
 
-- **Destur Circle #1:** Thursday 14 January 2027, 18:00–20:00 CET, online and free. The case: Rotterdam's welfare fraud risk model. [[Registration link to add](https://luma.com/jwbln9gj)]
+- **Destur Circle #1:** Thursday 14 January 2027, 18:00–20:00 CET, online and free. The case: Rotterdam's welfare fraud risk model. [[Registration link](https://luma.com/jwbln9gj)]
 
 ## Run one yourself
 
